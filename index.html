@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Kukuh Tabah Sulthon Khoiri</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Animated Background Elements */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .shape1 {
+            top: 10%;
+            left: 10%;
+            font-size: 80px;
+            animation-delay: 0s;
+        }
+        
+        .shape2 {
+            top: 60%;
+            right: 15%;
+            font-size: 100px;
+            animation-delay: 2s;
+        }
+        
+        .shape3 {
+            bottom: 20%;
+            left: 20%;
+            font-size: 60px;
+            animation-delay: 4s;
+        }
+        
+        .shape4 {
+            top: 30%;
+            right: 30%;
+            font-size: 70px;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-60px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-30px) rotate(3deg);
+            }
+        }
+        
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 5px solid white;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .profile-avatar.has-image img {
+            display: block;
+        }
+        
+        .profile-avatar.has-image i {
+            display: none;
+        }
+        
+        .profile-avatar i {
+            font-size: 70px;
+            color: #667eea;
+        }
+        
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 3px solid white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-upload-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        #avatarInput {
+            display: none;
+        }
+        
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-title {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        /* Button Styles */
+        .action-buttons {
+            padding: 40px 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-custom {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-profile {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-profile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-contact {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+        
+        /* Modal Custom Styles */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 25px 30px;
+        }
+        
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .info-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .info-content {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        .contact-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: #e9ecef;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .wa-icon {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        
+        .email-icon {
+            background: linear-gradient(135deg, #EA4335 0%, #C5221F 100%);
+        }
+        
+        .ig-icon {
+            background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        
+        .contact-value {
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 1.8rem;
+            }
+            
+            .profile-title {
+                font-size: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-custom {
+                width: 100%;
+            }
+            
+            .floating-shape {
+                font-size: 50px !important;
+            }
+        }
+        
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-text {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .footer-text i {
+            color: #764ba2;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <i class="fas fa-graduation-cap floating-shape shape1"></i>
+        <i class="fas fa-laptop-code floating-shape shape2"></i>
+        <i class="fas fa-book floating-shape shape3"></i>
+        <i class="fas fa-lightbulb floating-shape shape4"></i>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div style="max-width: 900px; width: 100%;">
+            <div class="card" id="mainCard">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="data:image/jpeg;base64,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" alt="Kukuh Tabah Sulthon Khoiri">
+                    </div>
+                    <h1 class="profile-name">Kukuh Tabah Sulthon Khoiri</h1>
+                    <p class="profile-title">Semester 5 | Prodi Bisnis Digital</p>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-custom btn-profile" onclick="showProfile()">
+                        <i class="fas fa-id-card"></i> Lihat Profile
+                    </button>
+                    <button class="btn-custom btn-contact" onclick="showContact()">
+                        <i class="fas fa-phone-alt"></i> Hubungi Saya
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer" id="footer">
+                <p class="footer-text">
+                    <i class="fas fa-code"></i> Dibuat oleh Kukuh Tabah <i class="fas fa-heart"></i>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-circle me-2"></i>Data Diri Pribadi
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Nama Lengkap</div>
+                            <div class="info-value">Kukuh Tabah Sulthon Khoiri</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Semester</div>
+                            <div class="info-value">Semester 5</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Program Studi</div>
+                            <div class="info-value">Bisnis Digital</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-label">Status</div>
+                            <div class="info-value">Mahasiswa Aktif</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-address-book me-2"></i>Kontak Pribadi
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <a href="https://wa.me/6281915808850" target="_blank" class="contact-item">
+                        <div class="contact-icon wa-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-label">WhatsApp</div>
+                            <div class="contact-value">081915808850</div>
+                        </div>
+                        <i class="fas fa-external-link-alt" style="color: #ccc;"></i>
+                    </a>
+                    
+                    <a href="mailto:cocotabah21@gmail.com" class="contact-item">
+                        <div class="contact-icon email-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">cocotabah21@gmail.com</div>
+                        </div>
+                        <i class="fas fa-external-link-alt" style="color: #ccc;"></i>
+                    </a>
+                    
+                    <a href="https://instagram.com/kukuh_tabah" target="_blank" class="contact-item">
+                        <div class="contact-icon ig-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-label">Instagram</div>
+                            <div class="contact-value">@kukuh_tabah</div>
+                        </div>
+                        <i class="fas fa-external-link-alt" style="color: #ccc;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <script>
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved avatar from localStorage
+            const savedAvatar = localStorage.getItem('profileAvatar');
+            if (savedAvatar) {
+                const avatarImg = document.getElementById('avatarImg');
+                const profileAvatar = document.getElementById('profileAvatar');
+                avatarImg.src = savedAvatar;
+                profileAvatar.classList.add('has-image');
+            }
+            
+            // Animate main card entrance
+            anime({
+                targets: '#mainCard',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 1000,
+                easing: 'easeOutExpo'
+            });
+            
+            // Animate profile avatar
+            anime({
+                targets: '.profile-avatar',
+                scale: [0, 1],
+                rotate: [180, 0],
+                duration: 1200,
+                delay: 300,
+                easing: 'easeOutElastic(1, .8)'
+            });
+            
+            // Animate buttons
+            anime({
+                targets: '.btn-custom',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: anime.stagger(100, {start: 500}),
+                duration: 800,
+                easing: 'easeOutQuad'
+            });
+            
+            // Animate footer
+            anime({
+                targets: '#footer',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                delay: 800,
+                duration: 800,
+                easing: 'easeOutQuad'
+            });
+            
+            // Save visit to localStorage
+            const visits = localStorage.getItem('portfolioVisits') || 0;
+            localStorage.setItem('portfolioVisits', parseInt(visits) + 1);
+            
+            console.log(`Portfolio telah dikunjungi ${parseInt(visits) + 1} kali`);
+        });
+        
+        // Handle avatar upload
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const avatarImg = document.getElementById('avatarImg');
+                    const profileAvatar = document.getElementById('profileAvatar');
+                    avatarImg.src = event.target.result;
+                    profileAvatar.classList.add('has-image');
+                    
+                    // Save to localStorage
+                    localStorage.setItem('profileAvatar', event.target.result);
+                    
+                    // Animate the change
+                    anime({
+                        targets: '.profile-avatar',
+                        scale: [0.8, 1],
+                        duration: 500,
+                        easing: 'easeOutElastic(1, .8)'
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Show Profile Modal with animation
+        function showProfile() {
+            const modal = new bootstrap.Modal(document.getElementById('profileModal'));
+            modal.show();
+            
+            // Animate modal items
+            setTimeout(() => {
+                anime({
+                    targets: '.info-item',
+                    opacity: [0, 1],
+                    translateX: [-30, 0],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }, 200);
+        }
+        
+        // Show Contact Modal with animation
+        function showContact() {
+            const modal = new bootstrap.Modal(document.getElementById('contactModal'));
+            modal.show();
+            
+            // Animate contact items
+            setTimeout(() => {
+                anime({
+                    targets: '.contact-item',
+                    opacity: [0, 1],
+                    translateX: [-30, 0],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }, 200);
+        }
+        
+        // Button hover animations
+        document.querySelectorAll('.btn-custom').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                anime({
+                    targets: this.querySelector('i'),
+                    rotate: 360,
+                    duration: 600,
+                    easing: 'easeOutExpo'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
